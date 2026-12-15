@@ -1,0 +1,39 @@
+import{_ as a,o as n,c as p,a2 as t}from"./chunks/framework.RCaioAmm.js";const d=JSON.parse('{"title":"AI 应用：MCP 服务器","description":"","frontmatter":{},"headers":[],"relativePath":"zh/ai/mcp.md","filePath":"zh/ai/mcp.md"}'),e={name:"zh/ai/mcp.md"};function o(l,s,i,r,c,u){return n(),p("div",null,[...s[0]||(s[0]=[t(`<h1 id="ai-应用-mcp-服务器" tabindex="-1">AI 应用：MCP 服务器 <a class="header-anchor" href="#ai-应用-mcp-服务器" aria-label="Permalink to &quot;AI 应用：MCP 服务器&quot;">​</a></h1><p>Claude、ChatGPT、Cursor、VS Code 和其他 AI 应用可以通过 Model Context Protocol 在 <code>&lt;PUBLIC_URL&gt;/hooks/mcp</code> <strong>读取</strong>面板。它们看到的数据和你在页面上看到的一样（概览、服务器、可用性、应用、Docker、域名和域名详情、备份、错误和错误详情、安全、服务器检查、支付、费用、流量和站点统计、邮件、CI、代理的报告、历史）；什么都改不了，服务密钥也永远不会离开面板。</p><ul><li><strong>访问</strong>：在 连接 → “AI 访问” 创建的令牌（只显示一次，可以撤销），或者为不能使用令牌的应用（比如 Claude 自定义连接器）提供 <strong>OAuth 2.1</strong> 登录：应用会打开面板，你在已登录状态下批准它。</li><li>“如何连接”为每个应用给出现成的步骤和配置。</li><li>支持 2026-07-28 版协议，以及更早的握手版本（2025-03-26 … 2025-11-25）。</li></ul><h2 id="如何设置" tabindex="-1">如何设置 <a class="header-anchor" href="#如何设置" aria-label="Permalink to &quot;如何设置&quot;">​</a></h2><p><strong>服务：</strong> 面板内置的 MCP 服务器 · 大约需要 3 分钟</p><p><strong>需要准备：</strong> 可通过 https 从互联网访问的面板地址，以及支持 MCP 的应用。</p><h3 id="步骤" tabindex="-1">步骤 <a class="header-anchor" href="#步骤" aria-label="Permalink to &quot;步骤&quot;">​</a></h3><ol><li><p><strong>复制 MCP 服务器地址</strong></p><p>打开「连接」，在页面顶部的「AI 访问」区块中复制地址。那里也有每个应用的步骤和现成的配置行。地址看起来是这样的：</p><div class="language- vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang"></span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>https://dashboard.example.com/hooks/mcp</span></span></code></pre></div></li><li><p><strong>Claude</strong></p><p>在 Claude 中：Customize → Connectors → 「Add custom connector」。 粘贴地址，然后通过面板的「允许访问」页面登录。不需要令牌。</p><p><a href="https://claude.ai/customize/connectors" target="_blank" rel="noreferrer">打开 Claude 连接器</a></p></li><li><p><strong>Claude Code</strong></p><p>需要令牌。终端命令：</p><div class="language- vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang"></span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>claude mcp add --transport http lighthouse https://dashboard.example.com/hooks/mcp --header &quot;Authorization: Bearer &lt;令牌&gt;&quot;</span></span></code></pre></div></li><li><p><strong>ChatGPT</strong></p><p>点击「+」并选择「Add custom MCP server」。如果没有这个选项，就在 ChatGPT 设置中开启开发者模式（Developer mode）；并非所有套餐都有。 粘贴地址，然后通过面板的「允许访问」页面登录。不需要令牌。</p><p><a href="https://chatgpt.com/plugins" target="_blank" rel="noreferrer">打开 ChatGPT 插件</a></p></li><li><p><strong>Cursor</strong></p><p>需要令牌。文件 ~/.cursor/mcp.json：</p><div class="language- vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang"></span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>{</span></span>
+<span class="line"><span>  &quot;mcpServers&quot;: {</span></span>
+<span class="line"><span>    &quot;lighthouse&quot;: {</span></span>
+<span class="line"><span>      &quot;url&quot;: &quot;https://dashboard.example.com/hooks/mcp&quot;,</span></span>
+<span class="line"><span>      &quot;headers&quot;: {</span></span>
+<span class="line"><span>        &quot;Authorization&quot;: &quot;Bearer &lt;令牌&gt;&quot;</span></span>
+<span class="line"><span>      }</span></span>
+<span class="line"><span>    }</span></span>
+<span class="line"><span>  }</span></span>
+<span class="line"><span>}</span></span></code></pre></div></li><li><p><strong>VS Code</strong></p><p>需要令牌。文件 .vscode/mcp.json：</p><div class="language- vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang"></span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>{</span></span>
+<span class="line"><span>  &quot;inputs&quot;: [</span></span>
+<span class="line"><span>    {</span></span>
+<span class="line"><span>      &quot;type&quot;: &quot;promptString&quot;,</span></span>
+<span class="line"><span>      &quot;id&quot;: &quot;lighthouse-token&quot;,</span></span>
+<span class="line"><span>      &quot;description&quot;: &quot;Lighthouse 令牌&quot;,</span></span>
+<span class="line"><span>      &quot;password&quot;: true</span></span>
+<span class="line"><span>    }</span></span>
+<span class="line"><span>  ],</span></span>
+<span class="line"><span>  &quot;servers&quot;: {</span></span>
+<span class="line"><span>    &quot;lighthouse&quot;: {</span></span>
+<span class="line"><span>      &quot;type&quot;: &quot;http&quot;,</span></span>
+<span class="line"><span>      &quot;url&quot;: &quot;https://dashboard.example.com/hooks/mcp&quot;,</span></span>
+<span class="line"><span>      &quot;headers&quot;: {</span></span>
+<span class="line"><span>        &quot;Authorization&quot;: &quot;Bearer \${input:lighthouse-token}&quot;</span></span>
+<span class="line"><span>      }</span></span>
+<span class="line"><span>    }</span></span>
+<span class="line"><span>  }</span></span>
+<span class="line"><span>}</span></span></code></pre></div></li><li><p><strong>Gemini CLI</strong></p><p>需要令牌。文件 ~/.gemini/settings.json：</p><div class="language- vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang"></span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>{</span></span>
+<span class="line"><span>  &quot;mcpServers&quot;: {</span></span>
+<span class="line"><span>    &quot;lighthouse&quot;: {</span></span>
+<span class="line"><span>      &quot;httpUrl&quot;: &quot;https://dashboard.example.com/hooks/mcp&quot;,</span></span>
+<span class="line"><span>      &quot;headers&quot;: {</span></span>
+<span class="line"><span>        &quot;Authorization&quot;: &quot;Bearer &lt;令牌&gt;&quot;</span></span>
+<span class="line"><span>      }</span></span>
+<span class="line"><span>    }</span></span>
+<span class="line"><span>  }</span></span>
+<span class="line"><span>}</span></span></code></pre></div></li><li><p><strong>Codex</strong></p><p>需要令牌。文件 ~/.codex/config.toml：</p><div class="language- vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang"></span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>[mcp_servers.lighthouse]</span></span>
+<span class="line"><span>url = &quot;https://dashboard.example.com/hooks/mcp&quot;</span></span>
+<span class="line"><span>bearer_token_env_var = &quot;LIGHTHOUSE_MCP_TOKEN&quot;</span></span></code></pre></div></li><li><p><strong>检查</strong></p><p>问问 AI：「Lighthouse 中现在有什么需要注意的？」在「AI 访问」模块中，该连接会显示最近一次访问的时间。</p></li></ol><h3 id="会出现什么" tabindex="-1">会出现什么 <a class="header-anchor" href="#会出现什么" aria-label="Permalink to &quot;会出现什么&quot;">​</a></h3><ul><li>AI 根据面板的实时数据回答：什么坏了、备份情况、有哪些错误、多少笔付款</li><li>可以从历史中查看过去某小时或某天的面板</li><li>已连接的应用和令牌列表，带「撤销」按钮</li></ul><h3 id="如果没成功" tabindex="-1">如果没成功 <a class="header-anchor" href="#如果没成功" aria-label="Permalink to &quot;如果没成功&quot;">​</a></h3><ul><li><strong>Claude 提示「Couldn&#39;t reach the MCP server」</strong>: 面板必须能从互联网打开，而 /hooks/ 路径必须无需代理密码就能访问（和 Telegram 一样）。请检查服务器设置中的 PUBLIC_URL：这是互联网看到的面板地址。</li><li><strong>在「允许访问」页面之前，浏览器会显示自己的「Sign in」窗口</strong>: 这是面板前面代理的旧密码（basic auth），而不是面板的登录。输入之前代理的登录名和密码，或者从代理上移除 basic auth：面板有自己的验证码登录。</li><li><strong>Claude 打不开「允许访问」页面，或提示授权错误</strong>: Claude 会在 /.well-known/… 地址查找登录说明，但它被面板密码挡住了。请在代理上让这个路径免密码访问（现成的配置在 deploy/traefik-labels.example 中），或改用令牌连接。</li><li><strong>返回 401 或「token is missing, wrong, expired or revoked」</strong>: 令牌已被撤销、已过期或粘贴有误。令牌的有效期显示在“AI 访问”区块中（“有效期至 …”或“已过期”）。请求头必须完全是“Authorization: Bearer &lt;令牌&gt;”。请创建新令牌并撤销旧令牌。</li></ul>`,12)])])}const g=a(e,[["render",o]]);export{d as __pageData,g as default};
